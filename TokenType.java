@@ -15,6 +15,10 @@ enum TokenType {
   // Keywords.
   AND, CLASS, ELSE, FALSE, FUN, FOR, IF, NIL, OR,
   PRINT, RETURN, SUPER, THIS, TRUE, VAR, WHILE,
+  RIVER, DAM, OUTPUT,
 
+  //River Operations
+  ARROW, PLUS_RIVER,
+  
   EOF
 }

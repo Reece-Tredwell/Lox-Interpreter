@@ -17,6 +17,13 @@ public class GenerateAst {
       "Literal  : Object value",
       "Unary    : Token operator, Expr right"
     ));
+
+    defineAst(outputDir, "Stmt", Arrays.asList(
+      "River    : Token name",
+      "Dam      : Token name, Token from, Token to",
+      "Combine  : Token name, List<Token> rivers",
+      "Output   : Token name"
+  ));
   }
 
   private static void defineAst(

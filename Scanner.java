@@ -30,6 +30,9 @@ static {
     keywords.put("true",   TokenType.TRUE);
     keywords.put("var",    TokenType.VAR);
     keywords.put("while",  TokenType.WHILE);
+    keywords.put("river", TokenType.RIVER);
+    keywords.put("dam", TokenType.DAM);
+    keywords.put("output", TokenType.OUTPUT);
   }
 
   Scanner(String source) {
@@ -56,8 +59,16 @@ static {
       case '}': addToken(TokenType.RIGHT_BRACE); break;
       case ',': addToken(TokenType.COMMA); break;
       case '.': addToken(TokenType.DOT); break;
-      case '-': addToken(TokenType.MINUS); break;
-      case '+': addToken(TokenType.PLUS); break;
+      case '-':
+        if (match('>')) {
+          addToken(TokenType.ARROW);
+        } else {
+          addToken(TokenType.MINUS);
+        }
+        break;
+      case '+':
+        addToken(TokenType.PLUS_RIVER);
+        break;
       case ';': addToken(TokenType.SEMICOLON); break;
       case '*': addToken(TokenType.STAR); break;
       case '!':
@@ -98,6 +109,7 @@ static {
           Lox.error(line, "Unexpected character.");
         }
         break;
+       
     }
   }
 
